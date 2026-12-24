@@ -16,6 +16,29 @@ body {
   user-select: none;
   -webkit-user-select: none;
   color-scheme: dark;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+  background-color: #090a0b;
+}
+
+/* No focus ring anywhere: the design is outline-free, and embedded
+   WebViews otherwise paint a blue frame around inputs and the editor. */
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible,
+[contenteditable]:focus,
+[contenteditable]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Custom minimal scrollbar */

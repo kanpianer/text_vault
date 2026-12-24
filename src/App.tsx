@@ -2463,7 +2463,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.16, ease: "easeOut" }}
-        className="min-h-screen flex flex-col justify-between bg-[#090a0b] text-zinc-200 font-sans relative selection:bg-blue-600 selection:text-white"
+        className="min-h-dvh flex flex-col justify-between bg-[#090a0b] text-zinc-200 font-sans relative selection:bg-blue-600 selection:text-white"
       >
         <header className="sticky top-0 z-40 bg-[#090a0b]/95 backdrop-blur w-full">
           <div className="w-full max-w-4xl px-4 md:px-8 py-3 flex justify-between items-center mx-auto relative">
@@ -2614,7 +2614,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
               </motion.div>
             </div>
           ) : sharedDocContent ? (
-            <div className="flex-1 flex flex-col relative pt-0 pb-24 min-h-[550px]">
+            <div className="flex-1 flex flex-col relative pt-0 pb-0 min-h-0">
               <Suspense fallback={<div className="flex-1 flex items-center justify-center text-zinc-600 font-sans text-sm py-16">Loading editor...</div>}>
                 <Editor
                   editorRef={sharedEditorRef}
@@ -2658,7 +2658,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
     const isAtHome = !vaultName;
 
     return (
-      <div className="min-h-screen bg-[#090a0b] relative">
+      <div className="min-h-dvh bg-[#090a0b] relative">
         {/* Camouflage 404 overlay when at home and not revealed */}
         <AnimatePresence>
           {isAtHome && !isHomeRevealed && (
@@ -2683,7 +2683,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
             initial={{ opacity: isAtHome ? 0 : 1 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="min-h-screen flex flex-col justify-between bg-[#090a0b] text-zinc-200 px-6 py-12 md:py-16 font-sans"
+            className="min-h-dvh flex flex-col justify-between bg-[#090a0b] text-zinc-200 px-6 py-12 md:py-16 font-sans"
           >
             <header className="flex justify-between items-center w-full max-w-6xl mx-auto">
               <span className="font-sans text-sm md:text-base tracking-widest text-[#f4f4f5] font-semibold select-none">TEXT_VAULT</span>
@@ -2936,7 +2936,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.16, ease: "easeOut" }}
-      className="min-h-screen flex flex-col justify-between bg-[#090a0b] text-zinc-200 font-sans relative"
+      className="min-h-dvh flex flex-col justify-between bg-[#090a0b] text-zinc-200 font-sans relative"
     >
       {/* Password Changed fullscreen overlay */}
       <AnimatePresence>
@@ -3490,7 +3490,7 @@ export default function App({ defaultRevealed = false }: AppProps = {}) {
 
       <main ref={mainContainerRef} className="flex-1 flex flex-col bg-[#090a0b] px-4 md:px-8 pt-0 pb-0 max-w-4xl mx-auto w-full">
         {/* Content Box (Unified Line-by-Line Edit & Preview Area) */}
-        <div className="flex-1 flex flex-col relative pt-0 pb-24 min-h-[550px]"
+        <div className="flex-1 flex flex-col relative pt-0 pb-0 min-h-0"
           onClick={(e) => {
             if (e.target === e.currentTarget && editorRef.current) {
               const el = editorRef.current;

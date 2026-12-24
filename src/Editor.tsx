@@ -11,7 +11,7 @@ import { sanitizeEditorHtml, isSafeHref, escapeHtml } from "./sanitize";
 // ── style definitions ──────────────────────────────────────────────
 
 const EDITOR_CLASS =
-  "editor-body w-full min-h-[500px] outline-none text-zinc-300 text-base md:text-lg leading-normal pt-2 pb-48 md:pb-32";
+  "editor-body w-full flex-1 min-h-0 outline-none text-zinc-300 text-base md:text-lg leading-normal pt-2 pb-48 md:pb-32";
 
 const EMPTY_LINE_TOOLS = ["Text", "H1", "H2", "H3", "Task", "List", "Toggle", "Quote", "Image", "Code", "Line", "Center", "Table"] as const;
 const SELECTION_TOOLS = ["Text", "Bold", "Italic", "Strike", "Under", "Task", "List", "Quote", "Link", "Center"] as const;
@@ -3003,7 +3003,7 @@ function EditorComponent({ activeTabId, initialContent, onChange, editorRef, rea
 
   return (
     <div
-      className="flex flex-col w-full relative"
+      className="flex flex-col w-full relative flex-1 min-h-0"
       onMouseMove={handleEditorMouseMove}
       onMouseLeave={() => setHoveredPre(null)}
     >
